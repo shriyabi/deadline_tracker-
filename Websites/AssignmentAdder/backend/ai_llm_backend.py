@@ -8,6 +8,10 @@ import re
 import json
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
+# Run with: uvicorn backend.ai_llm_backend:app --reload --port 8000
+# RUN FROM PROJECT ROOT
+
+
 #need to handle available from and also ignore events that arent well formed so it can post anyway
 # -----------------------------
 # pydanitc Models
@@ -31,7 +35,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
-        "http://localhost:3000/deadline_tracker"
+        "http://localhost:3000/deadline_tracker", 
+        "https://cbc612407873.ngrok-free.app" #ngrok 
     ],
     allow_credentials=True,
     allow_methods=["*"],
